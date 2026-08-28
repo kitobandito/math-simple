@@ -81,7 +81,7 @@ def circle_perimeter(radius):
 finding mode and median from given numbers
 
 added more stuff and error handling but im too lazy to describe it
-
+brainfog.exe
 
 
 
