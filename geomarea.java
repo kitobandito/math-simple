@@ -15,19 +15,23 @@ public class GeometryArea {
         return length * width;
     }
 
-    // Method to calculate the area of a circle
+    // calculate the area of a circle
     public static double circleArea(double radius) {
+        if (radius < 0) {
+            throw new IllegalArgumentException("Radius cannot be negative");
+        }
+
         return Math.PI * radius * radius;
     }
 
-    // calculate the area of a pentagon
+    // calculate the area of a regular pentagon
     public static double pentagonArea(double side) {
-        return (1.720477 * side * side);
+        return 1.720477 * side * side;
     }
 
-    // calculate the area of a hexagon
+    // calculate the area of a regular hexagon
     public static double hexagonArea(double side) {
-        return (2.598076 * side * side);
+        return 2.598076 * side * side;
     }
 
     // calculate the area of an ellipse
@@ -35,14 +39,27 @@ public class GeometryArea {
         return Math.PI * semiMajorAxis * semiMinorAxis;
     }
 
+    // calculate the area of a parallelogram
+    public static double parallelogramArea(double base, double height) {
+        return base * height;
+    }
+
+    // calculate the area of a trapezoid
+    public static double trapezoidArea(double base1, double base2, double height) {
+        return 0.5 * (base1 + base2) * height;
+    }
+
+    // calculate the area of a rhombus
+    public static double rhombusArea(double diagonal1, double diagonal2) {
+        return 0.5 * diagonal1 * diagonal2;
+    }
+
+    // calculate the area of a regular octagon
+    public static double octagonArea(double side) {
+        return 2 * (1 + Math.sqrt(2)) * side * side;
+    }
+
     public static void main(String[] args) {
-        // example usage:
-        System.out.println("Area of triangle (base=5, height=10): " + triangleArea(5, 10));
-        System.out.println("Area of square (side=4): " + squareArea(4));
-        System.out.println("Area of rectangle (length=5, width=3): " + rectangleArea(5, 3));
-        System.out.println("Area of circle (radius=7): " + circleArea(7));
-        System.out.println("Area of pentagon (side=6): " + pentagonArea(6));
-        System.out.println("Area of hexagon (side=3): " + hexagonArea(3));
-        System.out.println("Area of ellipse (semiMajorAxis=4, semiMinorAxis=3): " + ellipseArea(4, 3));
+
     }
 }
