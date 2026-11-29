@@ -1,10 +1,8 @@
-// find the mode of an array of numbers
 function findMode(numbers) {
     const frequency = {};
     let maxFreq = 0;
     let modes = [];
 
-    // count the frequency of each number
     numbers.forEach((num) => {
         frequency[num] = (frequency[num] || 0) + 1;
         if (frequency[num] > maxFreq) {
@@ -12,7 +10,6 @@ function findMode(numbers) {
         }
     });
 
-    // extract numbers that match the maximum frequency
     for (const num in frequency) {
         if (frequency[num] === maxFreq) {
             modes.push(Number(num));
@@ -22,7 +19,6 @@ function findMode(numbers) {
     return modes;
 }
 
-//  find the median of an array of numbers
 function findMedian(numbers) {
     numbers.sort((a, b) => a - b); // Sort the numbers
     const mid = Math.floor(numbers.length / 2);
